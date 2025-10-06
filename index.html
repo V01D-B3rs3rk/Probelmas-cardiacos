@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salud Cardíaca - Información sobre Problemas del Corazón</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Salud Cardíaca</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#problemas" class="nav-link">Problemas Cardíacos</a></li>
+                    <li><a href="#prevencion" class="nav-link">Prevención</a></li>
+                    <li><a href="#sintomas" class="nav-link">Síntomas</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Tu Corazón, Tu Salud</h1>
+            <p>Información completa y confiable sobre problemas cardíacos, prevención y cuidado del corazón</p>
+            <button class="cta-button" onclick="scrollToSection('problemas')">
+                Conoce Más <i class="fas fa-arrow-down"></i>
+            </button>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <h3>17.9M</h3>
+                <p>Muertes anuales por enfermedades cardiovasculares</p>
+            </div>
+            <div class="stat">
+                <h3>80%</h3>
+                <p>De infartos y derrames cerebrales prematuros son prevenibles</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problemas Cardíacos Section -->
+    <section id="problemas" class="problems-section">
+        <div class="container">
+            <h2>Principales Problemas Cardíacos</h2>
+            <div class="problems-grid">
+                <div class="problem-card" data-problem="infarto">
+                    <div class="problem-icon">
+                        <i class="fas fa-heart-broken"></i>
+                    </div>
+                    <h3>Infarto de Miocardio</h3>
+                    <p>Interrupción del flujo sanguíneo al músculo cardíaco</p>
+                    <button class="learn-more-btn">Aprender Más</button>
+                </div>
+                
+                <div class="problem-card" data-problem="arritmia">
+                    <div class="problem-icon">
+                        <i class="fas fa-wave-square"></i>
+                    </div>
+                    <h3>Arritmias</h3>
+                    <p>Alteraciones en el ritmo normal del corazón</p>
+                    <button class="learn-more-btn">Aprender Más</button>
+                </div>
+                
+                <div class="problem-card" data-problem="hipertension">
+                    <div class="problem-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Hipertensión</h3>
+                    <p>Presión arterial elevada de forma persistente</p>
+                    <button class="learn-more-btn">Aprender Más</button>
+                </div>
+                
+                <div class="problem-card" data-problem="insuficiencia">
+                    <div class="problem-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Insuficiencia Cardíaca</h3>
+                    <p>El corazón no puede bombear sangre eficientemente</p>
+                    <button class="learn-more-btn">Aprender Más</button>
+                </div>
+                
+                <div class="problem-card" data-problem="coronaria">
+                    <div class="problem-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3>Enfermedad Coronaria</h3>
+                    <p>Estrechamiento de las arterias del corazón</p>
+                    <button class="learn-more-btn">Aprender Más</button>
+                </div>
+                
+                <div class="problem-card" data-problem="valvular">
+                    <div class="problem-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3>Enfermedad Valvular</h3>
+                    <p>Problemas con las válvulas del corazón</p>
+                    <button class="learn-more-btn">Aprender Más</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para detalles -->
+    <div id="problemModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody">
+                <!-- Contenido dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Síntomas Section -->
+    <section id="sintomas" class="symptoms-section">
+        <div class="container">
+            <h2>Síntomas de Alerta</h2>
+            <div class="symptoms-container">
+                <div class="symptoms-list">
+                    <div class="symptom-item">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <h4>Dolor en el Pecho</h4>
+                            <p>Sensación de presión, opresión o dolor que puede irradiarse al brazo, cuello o mandíbula</p>
+                        </div>
+                    </div>
+                    
+                    <div class="symptom-item">
+                        <i class="fas fa-lungs"></i>
+                        <div>
+                            <h4>Dificultad para Respirar</h4>
+                            <p>Falta de aire durante actividades normales o en reposo</p>
+                        </div>
+                    </div>
+                    
+                    <div class="symptom-item">
+                        <i class="fas fa-dizzy"></i>
+                        <div>
+                            <h4>Mareos o Desmayos</h4>
+                            <p>Sensación de vértigo, debilidad o pérdida de conciencia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="symptom-item">
+                        <i class="fas fa-tired"></i>
+                        <div>
+                            <h4>Fatiga Extrema</h4>
+                            <p>Cansancio inusual o debilidad que no mejora con el descanso</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="emergency-alert">
+                    <h3><i class="fas fa-ambulance"></i> ¡Emergencia!</h3>
+                    <p>Si experimentas dolor intenso en el pecho, dificultad severa para respirar, o pérdida de conciencia:</p>
+                    <div class="emergency-number">
+                        <strong>Llama al 131 inmediatamente</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prevención Section -->
+    <section id="prevencion" class="prevention-section">
+        <div class="container">
+            <h2>Prevención y Cuidado</h2>
+            <div class="prevention-grid">
+                <div class="prevention-card">
+                    <i class="fas fa-running"></i>
+                    <h3>Ejercicio Regular</h3>
+                    <p>Al menos 150 minutos de actividad moderada por semana</p>
+                </div>
+                
+                <div class="prevention-card">
+                    <i class="fas fa-apple-alt"></i>
+                    <h3>Alimentación Saludable</h3>
+                    <p>Dieta rica en frutas, verduras y baja en grasas saturadas</p>
+                </div>
+                
+                <div class="prevention-card">
+                    <i class="fas fa-smoking-ban"></i>
+                    <h3>No Fumar</h3>
+                    <p>Evitar el tabaco y la exposición al humo de segunda mano</p>
+                </div>
+                
+                <div class="prevention-card">
+                    <i class="fas fa-weight"></i>
+                    <h3>Peso Saludable</h3>
+                    <p>Mantener un índice de masa corporal adecuado</p>
+                </div>
+                
+                <div class="prevention-card">
+                    <i class="fas fa-bed"></i>
+                    <h3>Descanso Adecuado</h3>
+                    <p>7-9 horas de sueño de calidad cada noche</p>
+                </div>
+                
+                <div class="prevention-card">
+                    <i class="fas fa-spa"></i>
+                    <h3>Manejo del Estrés</h3>
+                    <p>Técnicas de relajación y actividades que reduzcan el estrés</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora de Riesgo -->
+    <section class="risk-calculator">
+        <div class="container">
+            <h2>Evaluador de Riesgo Cardíaco</h2>
+            <div class="calculator-form">
+                <div class="form-group">
+                    <label>Edad:</label>
+                    <input type="number" id="age" min="18" max="100">
+                </div>
+                
+                <div class="form-group">
+                    <label>¿Fumas?</label>
+                    <select id="smoking">
+                        <option value="no">No</option>
+                        <option value="yes">Sí</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>¿Haces ejercicio regularmente?</label>
+                    <select id="exercise">
+                        <option value="yes">Sí</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>¿Tienes antecedentes familiares?</label>
+                    <select id="family-history">
+                        <option value="no">No</option>
+                        <option value="yes">Sí</option>
+                    </select>
+                </div>
+                
+                <button id="calculateRisk" class="calculate-btn">Calcular Riesgo</button>
+                
+                <div id="riskResult" class="risk-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-heartbeat"></i> Salud Cardíaca</h3>
+                    <p>Información confiable para cuidar tu corazón</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Enlaces Útiles</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#problemas">Problemas Cardíacos</a></li>
+                        <li><a href="#prevencion">Prevención</a></li>
+                        <li><a href="#sintomas">Síntomas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Emergencias</h4>
+                    <p><strong>131</strong> - Emergencias</p>
+                    <p><strong>Línea de Salud:</strong> 123-456-7890</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Salud Cardíaca. Esta información es solo educativa y no reemplaza el consejo médico profesional.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

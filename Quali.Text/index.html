@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Analyzer - Análisis de Texto Cualitativo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                    Text Analyzer
+                </h1>
+                <p class="tagline">Análisis inteligente de texto cualitativo</p>
+                <button class="help-btn" type="button" onclick="toggleHelp()">
+                    <i class="fas fa-question-circle"></i>
+                    Ayuda
+                </button>
+            </div>
+        </header>
+
+        <!-- Help Section -->
+        <div id="help-section" class="help-section hidden">
+            <div class="help-content">
+                <h3>¿Cómo usar Text Analyzer?</h3>
+                <div class="help-steps">
+                    <div class="step">
+                        <span class="step-number">1</span>
+                        <div>
+                            <strong>Cargar datos:</strong> Arrastra y suelta archivos CSV, Excel o TXT, o haz clic para seleccionarlos.
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <div>
+                            <strong>Seleccionar columna:</strong> Para archivos CSV/Excel, elige la columna con el texto a analizar.
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <div>
+                            <strong>Analizar:</strong> El sistema procesará automáticamente tus datos.
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <div>
+                            <strong>Explorar resultados:</strong> Navega por las pestañas para ver palabras clave, sentimientos y temas.
+                        </div>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">5</span>
+                        <div>
+                            <strong>Exportar:</strong> Descarga tus resultados en Excel o ZIP.
+                        </div>
+                    </div>
+                </div>
+                <div class="privacy-note">
+                    <i class="fas fa-shield-alt"></i>
+                    <strong>Privacidad garantizada:</strong> Todos los análisis se realizan en tu navegador. Tus datos nunca salen de tu computadora.
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section id="upload-section" class="section active">
+                <div class="upload-container">
+                    <label class="upload-area" id="upload-area" for="file-input" tabindex="0" aria-label="Cargar archivos: haz clic o arrastra y suelta">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h3>Cargar archivos para análisis</h3>
+                        <p>Arrastra y suelta archivos aquí o haz clic para seleccionar</p>
+                        <div class="supported-formats">
+                            <span class="format-tag">CSV</span>
+                            <span class="format-tag">Excel</span>
+                            <span class="format-tag">TXT</span>
+                        </div>
+                    </label>
+                    <label for="file-input" class="visually-hidden">Seleccionar archivos para análisis</label>
+                    <input type="file" id="file-input" multiple accept=".csv,.xlsx,.xls,.txt" hidden title="Seleccionar archivos para análisis">
+                    
+                    <!-- Column Selection -->
+                    <div id="column-selection" class="column-selection hidden">
+                        <h4>Seleccionar columna de texto</h4>
+                        <label for="column-select" class="visually-hidden">Columna que contiene el texto</label>
+                        <select id="column-select" title="Columna que contiene el texto a analizar">
+                            <option value="">Selecciona una columna...</option>
+                        </select>
+                    </div>
+                    <div class="mt-4">
+                        <button id="analyze-btn" type="button" class="btn btn-primary" disabled>
+                            <i class="fas fa-play"></i>
+                            Iniciar Análisis
+                        </button>
+                    </div>
+                </div>
+
+                <!-- File List -->
+                <div id="file-list" class="file-list hidden">
+                    <h4>Archivos cargados</h4>
+                    <div id="files-container"></div>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section id="loading-section" class="section hidden">
+                <div class="loading-container">
+                    <div class="loading-spinner"></div>
+                    <h3>Analizando texto...</h3>
+                    <p id="loading-status">Procesando datos</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="section hidden">
+                <div class="results-header">
+                    <h2>Resultados del Análisis</h2>
+                    <div class="export-buttons">
+                        <button id="export-excel-btn" type="button" class="btn btn-secondary">
+                            <i class="fas fa-file-excel"></i>
+                            Exportar Excel
+                        </button>
+                        <button id="export-zip-btn" type="button" class="btn btn-secondary">
+                            <i class="fas fa-file-archive"></i>
+                            Exportar ZIP
+                        </button>
+                        <button id="new-analysis-btn" type="button" class="btn btn-outline">
+                            <i class="fas fa-plus"></i>
+                            Nuevo Análisis
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Tabs -->
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="tab active" type="button" data-tab="overview">
+                            <i class="fas fa-chart-pie"></i>
+                            Resumen
+                        </button>
+                        <button class="tab" type="button" data-tab="keywords">
+                            <i class="fas fa-tags"></i>
+                            Palabras Clave
+                        </button>
+                        <button class="tab" type="button" data-tab="sentiment">
+                            <i class="fas fa-heart"></i>
+                            Sentimientos
+                        </button>
+                        <button class="tab" type="button" data-tab="themes">
+                            <i class="fas fa-sitemap"></i>
+                            Temas
+                        </button>
+                        <button class="tab" type="button" data-tab="notes">
+                            <i class="fas fa-edit"></i>
+                            Notas
+                        </button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+                        <div id="overview-tab" class="tab-panel active">
+                            <div class="overview-grid">
+                                <div class="stat-card">
+                                    <h4>Total de Textos</h4>
+                                    <span id="total-texts" class="stat-number">0</span>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Palabras Únicas</h4>
+                                    <span id="unique-words" class="stat-number">0</span>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Sentimiento Promedio</h4>
+                                    <span id="avg-sentiment" class="stat-number">Neutro</span>
+                                </div>
+                                <div class="stat-card">
+                                    <h4>Temas Identificados</h4>
+                                    <span id="themes-count" class="stat-number">0</span>
+                                </div>
+                            </div>
+                            <div class="wordcloud-container">
+                                <h4>Nube de Palabras</h4>
+                                <div id="wordcloud"></div>
+                            </div>
+                        </div>
+
+                        <div id="keywords-tab" class="tab-panel">
+                            <div class="keywords-content">
+                                <div class="keywords-list">
+                                    <h4>Palabras Más Frecuentes</h4>
+                                    <div id="keywords-table"></div>
+                                </div>
+                                <div class="keywords-chart">
+                                    <h4>Distribución de Frecuencias</h4>
+                                    <div class="chart-card">
+                                        <canvas id="keywords-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="sentiment-tab" class="tab-panel">
+                            <div class="sentiment-content">
+                                <div class="sentiment-overview">
+                                    <div class="sentiment-card positive">
+                                        <i class="fas fa-smile"></i>
+                                        <span class="sentiment-label">Positivo</span>
+                                        <span id="positive-count" class="sentiment-count">0</span>
+                                    </div>
+                                    <div class="sentiment-card neutral">
+                                        <i class="fas fa-meh"></i>
+                                        <span class="sentiment-label">Neutro</span>
+                                        <span id="neutral-count" class="sentiment-count">0</span>
+                                    </div>
+                                    <div class="sentiment-card negative">
+                                        <i class="fas fa-frown"></i>
+                                        <span class="sentiment-label">Negativo</span>
+                                        <span id="negative-count" class="sentiment-count">0</span>
+                                    </div>
+                                </div>
+                                <div class="sentiment-chart">
+                                    <div class="chart-card">
+                                        <canvas id="sentiment-chart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="themes-tab" class="tab-panel">
+                            <div class="themes-content">
+                                <h4>Temas Emergentes</h4>
+                                <div id="themes-list"></div>
+                            </div>
+                        </div>
+
+                        <div id="notes-tab" class="tab-panel">
+                            <div class="notes-content">
+                                <h4>Análisis Interpretativo</h4>
+                                <p class="notes-description">Agrega tus propias observaciones y categorías:</p>
+                                <textarea id="user-notes" placeholder="Escribe tus notas e interpretaciones aquí..."></textarea>
+                                <div class="notes-actions">
+                                    <button class="btn btn-primary" type="button" onclick="saveNotes()">
+                                        <i class="fas fa-save"></i>
+                                        Guardar Notas
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

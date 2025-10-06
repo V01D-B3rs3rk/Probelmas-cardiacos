@@ -1,0 +1,277 @@
+/*
+==================================================
+TRÍPTICO INTERACTIVO: CÁNCER DE MAMA
+Hoja de estilos principal
+==================================================
+*/
+
+/* ===== VARIABLES CSS ===== */
+:root {
+    /* Colores principales */
+    --primary-color: #e84393;
+    --primary-light: #fd79a8;
+    --primary-dark: #b83280;
+    --secondary-color: #74b9ff;
+    --accent-color: #81ecec;
+    
+    /* Colores de texto */
+    --text-dark: #2d3436;
+    --text-light: #636e72;
+    
+    /* Colores de fondo */
+    --bg-light: #f8f9fa;
+    --bg-dark: #2d3436;
+    
+    /* Sombras */
+    --shadow-light: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-medium: 0 4px 8px rgba(0,0,0,0.15);
+    --shadow-heavy: 0 10px 20px rgba(0,0,0,0.2);
+    
+    /* Transiciones */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* ===== ESTILOS BASE ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    background-color: #fafafa;
+    line-height: 1.6;
+}
+
+/* ===== SISTEMA DE PESTAÑAS ===== */
+.tab-content {
+    display: none;
+    animation: fadeIn var(--transition-slow) ease-in-out;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeIn {
+    from { 
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ===== COMPONENTES DE TARJETAS ===== */
+.card {
+    transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-heavy);
+}
+
+/* ===== COMPONENTES DE ACORDEÓN ===== */
+.accordion-header {
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.accordion-header:hover {
+    color: var(--primary-color);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-medium) ease;
+}
+
+.accordion-content.active {
+    max-height: 1000px;
+}
+
+/* ===== COMPONENTES DE QUIZ ===== */
+.progress-bar {
+    transition: width var(--transition-slow) ease;
+    border-radius: 10px;
+}
+
+.quiz-option {
+    cursor: pointer;
+    transition: all var(--transition-medium);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0;
+}
+
+.quiz-option:hover {
+    background-color: #ffeaa7;
+    transform: translateX(5px);
+}
+
+.quiz-option.correct {
+    background-color: #55efc4;
+    border-left: 4px solid #00b894;
+}
+
+.quiz-option.incorrect {
+    background-color: #ff7675;
+    border-left: 4px solid #d63031;
+}
+
+/* ===== COMPONENTES DE CARGA ===== */
+.spinner {
+    animation: spin 1s linear infinite;
+    border-radius: 50%;
+}
+
+/* ===== COMPONENTES DECORATIVOS ===== */
+.ribbon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ribbon-content {
+    position: absolute;
+    display: block;
+    width: 225px;
+    padding: 8px 0;
+    background-color: var(--primary-color);
+    box-shadow: var(--shadow-medium);
+    color: white;
+    text-shadow: 0 1px 1px rgba(0,0,0,.2);
+    text-align: center;
+    right: -25px;
+    top: 30px;
+    transform: rotate(45deg);
+    font-weight: 600;
+}
+
+/* ===== VISOR PDF ===== */
+#pdf-viewer {
+    width: 100%;
+    height: calc(100vh - 250px);
+    min-height: 500px;
+    background-color: #525659;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+#pdf-canvas {
+    margin: 0 auto;
+    display: block;
+    box-shadow: var(--shadow-heavy);
+    background-color: white;
+    border-radius: 4px;
+}
+
+.pdf-controls {
+    background-color: #f1f1f1;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-radius: 8px 8px 0 0;
+}
+
+.pdf-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    color: #333;
+    border: 1px solid #ddd;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.pdf-button:hover {
+    background-color: #e9e9e9;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-1px);
+}
+
+.pdf-search {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 0 12px;
+    transition: border-color var(--transition-fast);
+}
+
+.pdf-search:focus-within {
+    border-color: var(--primary-color);
+}
+
+.pdf-search input {
+    border: none;
+    padding: 10px;
+    outline: none;
+    width: 150px;
+    font-family: inherit;
+}
+
+.pdf-page-info {
+    padding: 10px 16px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.pdf-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255,255,255,0.95);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-medium);
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+/* ===== UTILIDADES RESPONSIVAS ===== */
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .pdf-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .pdf-button,
+    .pdf-search,
+    .pdf-page-info {
+        width: 100%;
+        max-width: 300px;
+    }
+}

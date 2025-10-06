@@ -1,0 +1,21 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de entorno
+.env
+.env.local
+
+# Dependencias
+node_modules/
+
+# Archivos de IDE
+.vscode/
+.idea/
+
+# Archivos de depuración
+*.log
+
+# Archivos de construcción
+dist/
+build/
